@@ -1,0 +1,376 @@
+/* Projeto: Pets S.O.S (Protótipo)
+   Desenvolvedor: Kaick Ribeiro Barbosa
+   RU: 4917612
+*/
+
+/* Variáveis de Cor (Paleta Principal) */
+:root {
+    --primary-color: #c95b0c; 
+    --primary-color-light: #e88a4a;
+    --dark-color: #333;
+    --light-color: #f4f4f4;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Estilos Globais */
+body, html {
+    /* Usando a fonte Roboto que importei no HTML */
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    height: 100%;
+}
+
+h2, h3 {
+    font-weight: 700;
+}
+
+/* Layout principal com Flexbox (2 colunas) */
+.layout-container {
+    display: flex; 
+    height: 100vh;
+}
+
+/* 1. Estilos do Dashboard (Menu da Esquerda) */
+.dashboard-menu {
+    width: 250px; 
+    background-color: #2c2c2c; 
+    color: white;
+    flex-shrink: 0; 
+    display: flex;
+    flex-direction: column; 
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+.dashboard-menu h2 {
+    margin-top: 0;
+    text-align: center;
+    color: white;
+}
+.dashboard-menu h2 .highlight {
+    color: var(--primary-color);
+}
+.dashboard-menu nav {
+    flex-grow: 1; 
+}
+.dashboard-menu nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.dashboard-menu nav li {
+    margin-bottom: 1rem;
+}
+.dashboard-menu nav a {
+    color: #f4f4f4; 
+    text-decoration: none;
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+/* Efeito hover (laranja claro) */
+.dashboard-menu nav a:hover {
+    background-color: var(--primary-color-light); 
+    color: white;
+}
+/* Item selecionado (laranja escuro) */
+.dashboard-menu nav li.active a {
+    background-color: var(--primary-color); 
+    color: white;
+}
+/* Alinhamento dos ícones do menu */
+.dashboard-menu nav a i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+.dashboard-menu .menu-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* 2. Estilos do Conteúdo (Coluna da Direita) */
+.content-wrapper {
+    flex-grow: 1; 
+    height: 100vh; 
+    overflow-y: auto; /* Barra de rolagem só aqui */
+}
+
+header {
+    padding: 0; 
+    text-align: center;
+    box-shadow: var(--shadow);
+    background-color: #c95b0c; 
+    max-height: 350px;
+    overflow: hidden; 
+}
+header img {
+    width: 100%;    
+    display: block; 
+    height: 350px; 
+    object-fit: cover;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem; 
+}
+
+/* Sistema de "Páginas" */
+.page {
+    display: none; 
+}
+.page.active {
+    display: block; /* JS controla qual página tem a classe 'active' */
+}
+
+/* Estilo dos contêineres de página */
+.form-container,
+.map-container,
+.list-container,
+.about-container {
+    background: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    max-width: 900px; 
+    margin: 0 auto; 
+}
+.form-container h2 { margin-top: 0; }
+form label { display: block; margin-top: 1rem; font-weight: bold; }
+form input[type="text"],
+form input[type="file"],
+form input[type="tel"], 
+form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.25rem;
+    box-sizing: border-box; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+form button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1.5rem;
+    background-color: var(--primary-color); 
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+form button:hover { 
+    background-color: #a34a0a; 
+}
+
+/* Mensagens de feedback do formulário */
+.form-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 4px;
+    display: none;
+}
+.form-message.success {
+    background-color: #e0f2e9;
+    color: #0d6838;
+}
+.form-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Layout do Card de Animal (Grid) */
+.animal-card {
+    border: 1px solid #e0d9c5; 
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    box-shadow: var(--shadow);
+    background-color: #fffbeb; 
+    
+    display: grid;
+    /* Layout padrão: 2 colunas (imagem, info) */
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start; 
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito hover para "levantar" o card */
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Layout expandido: 1 coluna (imagem em cima, info embaixo) */
+.animal-card.expanded {
+    grid-template-columns: 1fr;
+}
+
+.card-media {
+    width: 100%;
+}
+.card-info {
+    width: 100%;
+}
+
+/* Carrossel de Imagens */
+.carousel-wrapper {
+    position: relative; 
+    overflow: hidden; 
+    border-radius: 4px;
+    background: #2c2c2c;
+    /* Altura padrão (encolhida) com animação */
+    max-height: 350px; 
+    transition: max-height 0.5s ease-in-out; 
+}
+/* Altura expandida (JS adiciona a classe .expanded no PAI) */
+.animal-card.expanded .carousel-wrapper {
+    max-height: 80vh;
+}
+
+.image-carousel {
+    display: flex; 
+    transition: transform 0.5s ease-in-out; 
+}
+
+.image-carousel img {
+    width: 100%; 
+    flex-shrink: 0; 
+    height: 350px;
+    transition: height 0.5s ease-in-out;
+    /* Padrão (encolhido): Preenche o espaço (corta) */
+    object-fit: cover; 
+}
+
+/* Expandido: Mostra a imagem inteira (sem cortar) */
+.animal-card.expanded .image-carousel img {
+    height: 80vh;
+    object-fit: contain; 
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+.zoom-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+}
+.zoom-btn:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.animal-card h3 { 
+    margin-top: 0; 
+    color: var(--primary-color); 
+}
+.animal-card p { margin-bottom: 0.5rem; }
+.animal-card small { color: #555; display: block; }
+
+/* Botões de Ação (Mapa, WhatsApp) */
+.animal-card .card-actions {
+    margin-top: 1rem;
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+}
+.animal-card .map-button,
+.animal-card .contact-button {
+    display: inline-flex; 
+    align-items: center;
+    padding: 0.5rem 1rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.animal-card .card-actions i {
+    margin-right: 8px;
+}
+.animal-card .map-button {
+    background-color: #4285F4; 
+}
+.animal-card .map-button:hover {
+    background-color: #357ae8;
+}
+.animal-card .contact-button {
+    background-color: #25D366; 
+}
+.animal-card .contact-button:hover {
+    background-color: #128C7E;
+}
+
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #eee;
+    color: #777;
+    margin-top: 2rem;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .layout-container {
+        flex-direction: column;
+        height: auto; 
+    }
+    .dashboard-menu {
+        width: 100%; 
+        height: auto;
+    }
+    .content-wrapper {
+        height: auto; 
+        overflow-y: visible; 
+    }
+    
+    /* Em telas menores, o card já fica empilhado */
+    .animal-card {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    main {
+        padding: 0 1rem; 
+    }
+    .form-container,
+    .list-container,
+    .about-container {
+        padding: 1rem;
+    }
+}

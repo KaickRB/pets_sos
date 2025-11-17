@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets S.O.S - Mapeamento de Animais</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout-container">
+
+        <aside class="dashboard-menu">
+            <h2>Pets <span class="highlight">S.O.S</span></h2>
+            
+            <nav>
+                <ul>
+                    <li class="active"><a href="#" data-target="page-lista"><i class="fa-solid fa-paw"></i> Animais Registrados</a></li>
+                    <li><a href="#" data-target="page-registrar"><i class="fa-solid fa-plus-circle"></i> Registrar Alerta</a></li>
+                    <li><a href="#" data-target="page-sobre"><i class="fa-solid fa-info-circle"></i> Sobre o Projeto</a></li>
+                </ul>
+            </nav>
+
+            <div class="menu-footer">
+                <p>Desenvolvedor: Kaick Ribeiro<br>RU: 4917612</p>
+            </div>
+        </aside>
+
+        <div class="content-wrapper">
+
+            <header>
+                <img src="banner_pets_sos.png" alt="Banner Pets S.O.S: Que tal ajudar um pet hoje?">
+            </header>
+
+            <main>
+
+                <section id="page-registrar" class="page">
+                    <div class="form-container">
+                        <h2>Registrar um Animal em Risco</h2>
+                        <p>Viu um animal precisando de ajuda? O site pedirá sua localização GPS para o mapeamento.</p>
+                        
+                        <form id="report-form">
+                            <label for="animal-foto">Fotos do Animal (opcional)</label>
+                            <input type="file" id="animal-foto" accept="image/*" multiple>
+
+                            <label for="animal-local">Descrição do Local (Opcional)</label>
+                            <input type="text" id="animal-local" placeholder="Ex: Perto da padaria, muro amarelo">
+
+                            <label for="animal-descricao">Descrição da Situação</label>
+                            <textarea id="animal-descricao" rows="4" placeholder="Ex: Cão preto, parece estar machucado." required></textarea>
+
+                            <label for="animal-contato">Seu WhatsApp (Opcional)</label>
+                            <input type="tel" id="animal-contato" placeholder="(DDD) 9XXXX-XXXX">
+
+                            <button type="submit">Enviar Alerta</button>
+                            
+                            <p id="form-success-message" class="form-message success"></p>
+                            <p id="form-error-message" class="form-message error"></p>
+                        </form>
+                    </div>
+                </section>
+                
+                <section id="page-lista" class="page active">
+                    <div class="list-container">
+                        <h2>Animais Registrados</h2>
+                        <p>Aqui está a lista de todos os animais que precisam de ajuda.</p>
+                        <div id="animal-list">
+                            <p>Nenhum animal registrado ainda. Seja o primeiro a ajudar!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="page-sobre" class="page">
+                    <div class="about-container">
+                        <h2>Sobre o Pets S.O.S</h2>
+                        <p>Esta é uma plataforma digital para mapeamento e visibilidade de animais em situação de rua em Formosa, Goiás.</p>
+                        <h3>Nossos Objetivos</h3>
+                        <ul>
+                            <li>Mapear as localizações de animais em situação de risco para ações de resgate ou adoção.</li>
+                            <li>Divulgar informações sobre animais vulneráveis para a comunidade, incentivando a adoção e o cuidado responsável.</li>
+                            <li>Estabelecer uma rede solidária colaborativa entre a comunidade local e cidadãos engajados.</li>
+                            <li>Permitir a contribuição de pessoas comuns para o bem-estar dos animais.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer>
+                <p>Pets S.O.S - Formosa, GO</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
